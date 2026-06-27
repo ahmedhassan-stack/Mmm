@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Rawad Finishing & Construction | الرواد للتشطيب والمقاولات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #08111f;
+    --navy-mid: #0d1c30;
+    --navy-card: rgba(13,28,48,0.75);
+    --gold: #c9a84c;
+    --gold-light: #e0c06a;
+    --gold-dim: rgba(201,168,76,0.3);
+    --white: #ffffff;
+    --grey: #8899aa;
+    --text-sm: 0.78rem;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── UTILS ── */
+  .gold { color: var(--gold); }
+  .ar { font-family: 'Tajawal', sans-serif; }
+  .eyebrow {
+    font-size: var(--text-sm);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,17,31,0.6);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    transition: background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(8,17,31,0.95);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--gold), #8a6b2a);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .logo-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .lang-toggle {
+    padding: 7px 18px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .lang-toggle:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=85');
+    background-size: cover;
+    background-position: center 30%;
+    transform: scale(1.05);
+    transition: transform 8s ease-out;
+  }
+  .hero-bg.loaded { transform: scale(1); }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(8,17,31,0.88) 0%,
+      rgba(8,17,31,0.65) 50%,
+      rgba(8,17,31,0.4) 100%
+    );
+  }
+  /* bottom fade into stats */
+  .hero-overlay::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 260px;
+    background: linear-gradient(to top, var(--navy), transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 0 24px;
+    margin-bottom: 80px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 50px;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .hero-title-en {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero-title-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 40px;
+    line-height: 1.3;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 38px;
+    background: linear-gradient(135deg, var(--gold), #a07830);
+    color: #08111f;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+  .hero-cta:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 36px rgba(201,168,76,0.5);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  /* ── STATS BAR ── */
+  #stats {
+    position: relative;
+    z-index: 10;
+    padding: 0 48px 0;
+    margin-top: -80px;
+  }
+
+  .stats-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(13,28,48,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 32px 36px;
+    position: relative;
+  }
+  .stat-card:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.4), transparent);
+  }
+
+  .stat-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-icon svg {
+    width: 30px; height: 30px;
+    color: var(--gold);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .stat-info { flex: 1; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label-en {
+    font-size: 0.68rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .stat-label-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    direction: rtl;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 96px 48px;
+  }
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header {
+    margin-bottom: 56px;
+  }
+  .section-title-en {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+  }
+  .section-title-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 4px;
+    direction: rtl;
+  }
+  .title-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-top: 20px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--navy-mid); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    cursor: pointer;
+  }
+  .service-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.2);
+  }
+
+  .service-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .service-card:hover .service-img {
+    transform: scale(1.06);
+  }
+
+  .service-img-wrap {
+    overflow: hidden;
+    position: relative;
+  }
+  .service-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,17,31,0.7), transparent 60%);
+  }
+
+  .service-body {
+    padding: 22px 24px 26px;
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .service-icon svg { width: 22px; height: 22px; color: var(--gold); fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .service-name-en {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .service-name-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    direction: rtl;
+  }
+  .service-desc {
+    font-size: 0.8rem;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--navy); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+  }
+  .project-card:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+  }
+
+  .project-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .project-card:hover .project-img { transform: scale(1.07); }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,17,31,0.9) 30%, transparent 70%);
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-overlay {
+    background: linear-gradient(to top, rgba(8,17,31,0.95) 40%, rgba(8,17,31,0.3) 100%);
+  }
+
+  .project-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+  .project-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 50px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    background: rgba(201,168,76,0.08);
+  }
+  .project-name-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .project-name-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-top: 2px;
+    direction: rtl;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 0.73rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .project-card:hover .project-link {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy-mid); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .about-img-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .about-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.4), transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .about-img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+  }
+  .about-img-badge {
+    position: absolute;
+    bottom: 28px;
+    right: 28px;
+    background: rgba(8,17,31,0.9);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 14px;
+    padding: 18px 24px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+  }
+  .about-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .about-badge-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+
+  .about-content {
+    position: relative;
+    padding-left: 28px;
+  }
+  .about-content::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .about-body {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.7);
+    margin: 20px 0 32px;
+  }
+
+  .about-pills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .pill {
+    padding: 8px 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50px;
+    font-size: 0.78rem;
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill::before {
+    content: '✓';
+    font-size: 0.65rem;
+  }
+
+  .about-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+  .about-cta:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--navy); overflow: hidden; }
+
+  .testi-track-wrap {
+    overflow: hidden;
+    position: relative;
+    margin-top: 48px;
+  }
+  .testi-track-wrap::before,
+  .testi-track-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .testi-track-wrap::before {
+    left: 0;
+    background: linear-gradient(to right, var(--navy), transparent);
+  }
+  .testi-track-wrap::after {
+    right: 0;
+    background: linear-gradient(to left, var(--navy), transparent);
+  }
+
+  .testi-track {
+    display: flex;
+    gap: 24px;
+    animation: scrollLeft 32s linear infinite;
+    width: max-content;
+  }
+  .testi-track:hover { animation-play-state: paused; }
+
+  @keyframes scrollLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .testi-card {
+    width: 360px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 18px;
+    padding: 32px;
+    position: relative;
+  }
+  .testi-card:hover {
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 0.5;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .testi-text {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(201,168,76,0.3);
+  }
+  .author-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--white);
+  }
+  .author-title {
+    font-size: 0.73rem;
+    color: var(--gold);
+    margin-top: 2px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050d18;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 72px 48px 36px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand p {
+    font-size: 0.83rem;
+    color: var(--grey);
+    line-height: 1.75;
+    margin-top: 16px;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+  .footer-col ul li a {
+    text-decoration: none;
+    font-size: 0.83rem;
+    color: var(--grey);
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.82rem;
+    color: var(--grey);
+    line-height: 1.5;
+  }
+  .footer-contact-item svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-bottom p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+  }
+  .vision-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50px;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  /* ── SCROLL TOP ── */
+  #scrollTop {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--gold), #8a6b2a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all 0.3s;
+    z-index: 200;
+    border: none;
+    box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+  }
+  #scrollTop.show {
+    opacity: 1;
+    transform: none;
+  }
+  #scrollTop svg { width: 18px; height: 18px; color: #08111f; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-card:first-child { grid-column: span 2; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-img { height: 360px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .section { padding: 72px 20px; }
+    #stats { padding: 0 20px; }
+    .stats-grid { grid-template-columns: 1fr; border-radius: 16px; }
+    .stat-card:not(:last-child)::after { top: auto; bottom: 0; left: 20%; right: 20%; width: auto; height: 1px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card:first-child { grid-column: span 1; aspect-ratio: 4/3; }
+    .hero-content { margin-bottom: 60px; }
+    footer { padding: 56px 20px 28px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#08111f" stroke-width="2" width="26" height="26">
+        <rect x="4" y="18" width="6" height="10" rx="1"/>
+        <rect x="13" y="10" width="6" height="18" rx="1"/>
+        <rect x="22" y="4" width="6" height="24" rx="1"/>
+        <line x1="2" y1="28" x2="30" y2="28"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-en">AL-RAWAD CONSTRUCT</div>
+      <div class="logo-ar">الرواد للمقاولات</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#testimonials">Contact</a></li>
+  </ul>
+
+  <button class="lang-toggle">العربية / English</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag reveal">Saudi Vision 2030 Partner · شريك رؤية المملكة</div>
+    <h1 class="hero-title-en reveal reveal-delay-1">
+      CRAFTING TOMORROW'S<br>SPACES
+    </h1>
+    <p class="hero-title-ar reveal reveal-delay-2">نصنع مساحات الغد</p>
+    <a href="#projects" class="hero-cta reveal reveal-delay-3">
+      EXPLORE PROJECTS
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-num" data-target="15">0</div>
+        <div class="stat-label-en">Years of Excellence</div>
+        <div class="stat-label-ar">عاماً من التميز</div>
+      </div>
+    </div>
+
+    <div class="stat-card reveal reveal-delay-2">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-num" data-target="300">0</div>
+        <div class="stat-label-en">Completed Projects</div>
+        <div class="stat-label-ar">مشروع منجز</div>
+      </div>
+    </div>
+
+    <div class="stat-card reveal reveal-delay-3">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-num" data-target="500">0</div>
+        <div class="stat-label-en">Skilled Workers</div>
+        <div class="stat-label-ar">عامل متخصص</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="eyebrow">What We Do · ما نقدمه</span>
+      <h2 class="section-title-en">Our Services</h2>
+      <p class="section-title-ar">خدماتنا</p>
+      <div class="title-divider"></div>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img class="service-img" loading="lazy"
+            src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=600&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80'"
+            alt="Interior Finishing">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="service-name-en">Interior Finishing</div>
+          <div class="service-name-ar">التشطيب الداخلي</div>
+          <p class="service-desc">Premium finishing for villas, apartments & commercial spaces with luxury materials.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-img-wrap">
+          <img class="service-img" loading="lazy"
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80'"
+            alt="General Contracting">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div class="service-name-en">General Contracting</div>
+          <div class="service-name-ar">المقاولات العامة</div>
+          <p class="service-desc">Full-scope contracting from foundations to final handover, on time & on budget.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-img-wrap">
+          <img class="service-img" loading="lazy"
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80'"
+            alt="Architectural Design">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="service-name-en">Architectural Design</div>
+          <div class="service-name-ar">التصميم المعماري</div>
+          <p class="service-desc">Creative blueprints aligned with Saudi Vision 2030 — blending heritage and modernity.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-img-wrap">
+          <img class="service-img" loading="lazy"
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80'"
+            alt="Flooring & Tiling">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div class="service-name-en">Flooring & Tiling</div>
+          <div class="service-name-ar">الأرضيات والبلاط</div>
+          <p class="service-desc">Marble, porcelain, and engineered wood installation by certified specialists.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-img-wrap">
+          <img class="service-img" loading="lazy"
+            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80'"
+            alt="Electrical & Plumbing">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="service-name-en">Electrical & Plumbing</div>
+          <div class="service-name-ar">الكهرباء والسباكة</div>
+          <p class="service-desc">MEP works delivered to Saudi Building Code standards with full compliance documentation.</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-img-wrap">
+          <img class="service-img" loading="lazy"
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80'"
+            alt="Project Management">
+        </div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="service-name-en">Project Management</div>
+          <div class="service-name-ar">إدارة المشاريع</div>
+          <p class="service-desc">On-time delivery with full transparency, live dashboards, and dedicated project leads.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="eyebrow">Our Work · أعمالنا</span>
+      <h2 class="section-title-en">Featured Projects</h2>
+      <p class="section-title-ar">مشاريعنا المميزة</p>
+      <div class="title-divider"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <img class="project-img" loading="lazy"
+          src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=85"
+          onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=85'"
+          alt="Al-Nakheel Villa Complex">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <span class="project-badge">Residential · سكني</span>
+          <div class="project-name-en">Al-Nakheel Villa Complex</div>
+          <div class="project-name-ar">مجمع فلل النخيل — الرياض</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <img class="project-img" loading="lazy"
+          src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=85"
+          onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=85'"
+          alt="Riyadh Business Tower">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <span class="project-badge">Commercial · تجاري</span>
+          <div class="project-name-en">Riyadh Business Tower</div>
+          <div class="project-name-ar">برج الأعمال — الرياض</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <img class="project-img" loading="lazy"
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=85"
+          onerror="this.src='https://images.unsplash.com/photo-1615873968403-89e068629265?w=800&q=85'"
+          alt="Al-Madinah Luxury Residence">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <span class="project-badge">Finishing · تشطيب</span>
+          <div class="project-name-en">Al-Madinah Luxury Residence</div>
+          <div class="project-name-ar">إقامة المدينة الفاخرة</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <img class="project-img" loading="lazy"
+          src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=85"
+          onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=85'"
+          alt="Grand Hotel Interior">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <span class="project-badge">Hospitality · ضيافة</span>
+          <div class="project-name-en">Grand Hotel Interior</div>
+          <div class="project-name-ar">تشطيبات فندق غراند</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <img class="project-img" loading="lazy"
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=85"
+          onerror="this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=85'"
+          alt="Corporate HQ Office">
+        <div class="project-overlay"></div>
+        <div class="project-info">
+          <span class="project-badge">Interior · داخلي</span>
+          <div class="project-name-en">Corporate HQ Office</div>
+          <div class="project-name-ar">مقر الشركة الرئيسي</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-img-wrap reveal">
+        <img class="about-img" loading="lazy"
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=85"
+          onerror="this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=85'"
+          alt="Al-Rawad Construction Team">
+        <div class="about-img-badge">
+          <div class="about-badge-num">2009</div>
+          <div class="about-badge-label">Est. · تأسست</div>
+        </div>
+      </div>
+
+      <div class="about-content reveal reveal-delay-2">
+        <span class="eyebrow">Who We Are · من نحن</span>
+        <h2 class="section-title-en">Building Saudi Arabia's Future, One Project at a Time</h2>
+        <p class="section-title-ar">نبني مستقبل المملكة، مشروعاً تلو الآخر</p>
+
+        <p class="about-body">
+          Founded in Riyadh in 2009, Al-Rawad has grown into one of the Kingdom's most trusted finishing and contracting companies. We deliver projects that stand for precision, durability, and aesthetic excellence — from luxury villas to commercial towers.<br><br>
+          Aligned with Saudi Vision 2030, we invest in local talent, sustainable materials, and cutting-edge construction practices to shape a modern Saudi built environment our clients are proud to own.
+        </p>
+
+        <div class="about-pills">
+          <span class="pill">Est. 2009</span>
+          <span class="pill">ISO 9001 Certified</span>
+          <span class="pill">Vision 2030 Partner</span>
+          <span class="pill">Riyadh · Jeddah · Dammam</span>
+        </div>
+
+        <a href="#" class="about-cta">
+          Meet Our Team
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center">
+      <span class="eyebrow">Client Voices · آراء عملائنا</span>
+      <h2 class="section-title-en">What Our Clients Say</h2>
+      <p class="section-title-ar">ماذا يقول عملاؤنا</p>
+      <div class="title-divider" style="margin: 20px auto 0;"></div>
+    </div>
+  </div>
+
+  <div class="testi-track-wrap">
+    <div class="testi-track" id="testiTrack">
+
+      <!-- Set 1 -->
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Al-Rawad delivered our villa complex 2 weeks ahead of schedule. The finishing quality exceeded every expectation — from the marble floors to the custom joinery.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Mohammed Al-Harbi">
+          <div>
+            <div class="author-name">Mohammed Al-Harbi</div>
+            <div class="author-title">مطور عقاري · Real Estate Developer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Professional team, transparent pricing, and zero surprises from start to finish. They're our go-to contractor for all commercial projects across Riyadh.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Sara Al-Qahtani">
+          <div>
+            <div class="author-name">Sara Al-Qahtani</div>
+            <div class="author-title">مديرة عمليات · Operations Manager</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">من أفضل شركات التشطيب في المملكة. جودة عالية وسعر منافس والتزام تام بالمواعيد. سنتعاون معهم في كل مشاريعنا القادمة.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Khalid Al-Otaibi">
+          <div>
+            <div class="author-name">خالد العتيبي</div>
+            <div class="author-title">مالك مشروع · Project Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">We've partnered with Al-Rawad on 5 major projects over 4 years. Consistent excellence, reliable teams, and a level of craftsmanship you rarely find at this scale.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Ahmed Al-Dosari">
+          <div>
+            <div class="author-name">Ahmed Al-Dosari</div>
+            <div class="author-title">رئيس تنفيذي · CEO</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicate for infinite loop -->
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Al-Rawad delivered our villa complex 2 weeks ahead of schedule. The finishing quality exceeded every expectation — from the marble floors to the custom joinery.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Mohammed Al-Harbi">
+          <div>
+            <div class="author-name">Mohammed Al-Harbi</div>
+            <div class="author-title">مطور عقاري · Real Estate Developer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Professional team, transparent pricing, and zero surprises from start to finish. They're our go-to contractor for all commercial projects across Riyadh.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Sara Al-Qahtani">
+          <div>
+            <div class="author-name">Sara Al-Qahtani</div>
+            <div class="author-title">مديرة عمليات · Operations Manager</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">من أفضل شركات التشطيب في المملكة. جودة عالية وسعر منافس والتزام تام بالمواعيد. سنتعاون معهم في كل مشاريعنا القادمة.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Khalid Al-Otaibi">
+          <div>
+            <div class="author-name">خالد العتيبي</div>
+            <div class="author-title">مالك مشروع · Project Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">We've partnered with Al-Rawad on 5 major projects over 4 years. Consistent excellence, reliable teams, and a level of craftsmanship you rarely find at this scale.</p>
+        <div class="testi-author">
+          <img class="author-avatar" loading="lazy"
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'"
+            alt="Ahmed Al-Dosari">
+          <div>
+            <div class="author-name">Ahmed Al-Dosari</div>
+            <div class="author-title">رئيس تنفيذي · CEO</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon" style="width:40px;height:40px;">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#08111f" stroke-width="2" width="22" height="22">
+              <rect x="4" y="18" width="6" height="10" rx="1"/><rect x="13" y="10" width="6" height="18" rx="1"/><rect x="22" y="4" width="6" height="24" rx="1"/><line x1="2" y1="28" x2="30" y2="28"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <div class="logo-en">AL-RAWAD CONSTRUCT</div>
+            <div class="logo-ar">الرواد للمقاولات</div>
+          </div>
+        </div>
+        <p>Building the Kingdom's most iconic spaces since 2009. From luxury villas to commercial towers — quality without compromise.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home · الرئيسية</a></li>
+          <li><a href="#projects">Projects · المشاريع</a></li>
+          <li><a href="#services">Services · الخدمات</a></li>
+          <li><a href="#about">About Us · من نحن</a></li>
+          <li><a href="#testimonials">Contact · تواصل</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Interior Finishing</a></li>
+          <li><a href="#">General Contracting</a></li>
+          <li><a href="#">Architectural Design</a></li>
+          <li><a href="#">Flooring & Tiling</a></li>
+          <li><a href="#">MEP Works</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact · تواصل</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.62-.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.97 17z"/></svg>
+          +966 11 234 5678
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@alrawad-construct.sa
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          طريق الملك فهد، الرياض<br>King Fahd Road, Riyadh
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Al-Rawad Finishing & Construction. All rights reserved. · جميع الحقوق محفوظة</p>
+      <div class="vision-badge">
+        🇸🇦 &nbsp;Aligned with Vision 2030
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  // Hero BG load
+  const heroBg = document.getElementById('heroBg');
+  const img = new Image();
+  img.onload = () => heroBg.classList.add('loaded');
+  img.src = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=85';
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stats counter
+  const counters = document.querySelectorAll('.stat-num[data-target]');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = target >= 1000 ? 'k+' : '+';
+        const displayTarget = target >= 1000 ? target / 1000 : target;
+        let current = 0;
+        const step = displayTarget / 60;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, displayTarget);
+          el.textContent = (target >= 1000 ? Math.floor(current) : Math.floor(current)) + suffix;
+          if (current >= displayTarget) clearInterval(timer);
+        }, 20);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  // Nav active on scroll
+  const sections = document.querySelectorAll('section[id], div[id="stats"]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
